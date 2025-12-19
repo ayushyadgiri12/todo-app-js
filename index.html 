@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Todo App</title>
+    <style>body { font-family: sans-serif; max-width: 500px; margin: auto; padding: 20px; } input { width: 70%; padding: 10px; } button { padding: 10px; } ul { list-style: none; padding: 0; } li { padding: 10px; background: #eee; margin: 5px 0; display: flex; justify-content: space-between; }</style>
+</head>
+<body>
+    <h1>Todo List</h1>
+    <input id="taskInput" placeholder="Add task...">
+    <button onclick="addTask()">Add</button>
+    <ul id="taskList"></ul>
+    <script>
+        function addTask() {
+            const input = document.getElementById('taskInput');
+            const li = document.createElement('li');
+            li.textContent = input.value;
+            const delBtn = document.createElement('button');
+            delBtn.textContent = 'Delete';
+            delBtn.onclick = () => li.remove();
+            li.appendChild(delBtn);
+            document.getElementById('taskList').appendChild(li);
+            input.value = '';
+            localStorage.setItem('todos', document.getElementById('taskList').innerHTML);
+        }
+        // Load from localStorage
+        document.getElementById('taskList').innerHTML = localStorage.getItem('todos') || '';
+    </script>
+</body>
+</html>
